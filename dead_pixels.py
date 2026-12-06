@@ -85,12 +85,20 @@ class DeadPixelsApp:
         self.status = self.canvas.create_text(18, 18, anchor="nw", fill="#d1d5db",
             text="ЗАРАЖЕНИЕ: 0 | Нажмите на чёрную область 3 раза | Esc — выход",
             font=("Segoe UI", 10, "bold"))
+        self.minimize_button = tk.Button(self.root, text="СВЕРНУТЬ", command=self.minimize,
+            bg="#374151", fg="white", activebackground="#4b5563",
+            activeforeground="white", relief="flat", padx=12, pady=6)
+        self.minimize_button.place(relx=1.0, x=-166, y=12, anchor="ne")
         self.stop_button = tk.Button(self.root, text="ОСТАНОВИТЬ (Esc)", command=self.stop,
             bg="#374151", fg="white", activebackground="#4b5563",
             activeforeground="white", relief="flat", padx=12, pady=6)
         self.stop_button.place(relx=1.0, x=-14, y=12, anchor="ne")
         self._infect((random.randrange(self.cols), random.randrange(self.rows)))
         self._schedule_tick()
+
+    def minimize(self):
+        # Hide the full-screen simulation in the taskbar; the simulation keeps running.
+        self.root.iconify()
 
     def _infect(self, cell):
         if cell in self.infected:
