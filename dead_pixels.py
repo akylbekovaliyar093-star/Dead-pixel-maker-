@@ -69,8 +69,10 @@ class DeadPixelsApp:
         self.click_count = 0
         self.root.attributes("-fullscreen", True)
         self.root.attributes("-topmost", True)
-        self.root.configure(bg="black")
-        self.canvas = tk.Canvas(self.root, bg="black", highlightthickness=0, cursor="crosshair")
+        self.root.configure(bg="#010101")
+        # Windows color-key transparency: only the black infection marks cover the desktop.
+        self.root.attributes("-transparentcolor", "#010101")
+        self.canvas = tk.Canvas(self.root, bg="#010101", highlightthickness=0, cursor="crosshair")
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Button-1>", self._on_click)
         self.root.bind("<Escape>", lambda _e: self.stop())
