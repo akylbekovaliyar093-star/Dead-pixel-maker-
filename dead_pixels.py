@@ -17,8 +17,8 @@ class DeadPixelsApp:
     def __init__(self, root):
         self.root = root
         self.root.title(APP_TITLE)
-        self.root.geometry("560x520")
-        self.root.minsize(500, 470)
+        self.root.geometry("440x440")
+        self.root.minsize(400, 400)
         self.root.configure(bg="#101318")
         self.speed = tk.IntVar(value=180)
         self.running = False
@@ -41,7 +41,7 @@ class DeadPixelsApp:
         tk.Label(warning_box, text="ПРЕДУПРЕЖДЕНИЯ", fg="#fbbf24", bg="#202630",
                  font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=(0, 6))
         for warning in WARNINGS:
-            tk.Label(warning_box, text="• " + warning, justify="left", wraplength=470,
+            tk.Label(warning_box, text="• " + warning, justify="left", wraplength=360,
                      anchor="w", fg="#e5e7eb", bg="#202630",
                      font=("Segoe UI", 9)).pack(fill="x", pady=2)
         tk.Label(panel, text="Скорость распространения (пикселей/сек.)",
@@ -56,9 +56,15 @@ class DeadPixelsApp:
         self.speed.trace_add("write", self._update_speed_label)
         tk.Label(panel, text="Размер пикселя: 0,5 мм (приблизительно, по DPI)",
                  fg="#9ca3af", bg="#101318", font=("Segoe UI", 9)).pack(anchor="w", pady=(12, 18))
-        tk.Button(panel, text="ЗАПУСТИТЬ", command=self.start, bg="#dc2626", fg="white",
+        buttons = tk.Frame(panel, bg="#101318")
+        buttons.pack(side="bottom", fill="x")
+        tk.Button(buttons, text="СВЕРНУТЬ", command=self.root.iconify,
+                  bg="#374151", fg="white", activebackground="#4b5563",
+                  activeforeground="white", relief="flat", cursor="hand2",
+                  font=("Segoe UI", 10, "bold"), pady=12).pack(side="left", fill="x", expand=True, padx=(0, 6))
+        tk.Button(buttons, text="ЗАПУСТИТЬ", command=self.start, bg="#dc2626", fg="white",
                   activebackground="#b91c1c", activeforeground="white", relief="flat",
-                  cursor="hand2", font=("Segoe UI", 13, "bold"), pady=12).pack(side="bottom", fill="x")
+                  cursor="hand2", font=("Segoe UI", 12, "bold"), pady=12).pack(side="left", fill="x", expand=True, padx=(6, 0))
 
     def _update_speed_label(self, *_):
         self.speed_value.config(text=str(int(self.speed.get())))
